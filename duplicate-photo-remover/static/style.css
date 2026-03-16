@@ -1,0 +1,132 @@
+body {
+  background: #f8f9fa;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Hero */
+.hero-icon {
+  font-size: 4rem;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  background: #0d6efd;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+/* Photo cards */
+.photo-card {
+  position: relative;
+  cursor: pointer;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+  background: #fff;
+  border: 2px solid transparent;
+}
+
+.photo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.photo-card.selected {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.3);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-card .card-check {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 10;
+}
+
+.photo-card .card-check input[type=checkbox] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.photo-card .card-info {
+  padding: 6px 8px;
+  font-size: 0.78rem;
+  color: #555;
+  background: #fff;
+}
+
+.photo-card .badge-blur {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 0.7rem;
+}
+
+.photo-card .best-badge {
+  position: absolute;
+  bottom: 36px;
+  left: 6px;
+  font-size: 0.7rem;
+}
+
+/* Duplicate group */
+.dup-group {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+}
+
+.dup-group-header {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dup-group-header .btn-select-dupes {
+  font-size: 0.75rem;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #aaa;
+}
+
+.empty-state .empty-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+/* Delete toast */
+#toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+
+/* Blur score color */
+.score-low { color: #dc3545; font-weight: bold; }
+.score-mid { color: #fd7e14; font-weight: bold; }
+.score-ok  { color: #198754; }

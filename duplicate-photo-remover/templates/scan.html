@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scansione in corso...</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark px-4">
+    <span class="navbar-brand fw-bold">📷 Duplicate Photo Remover</span>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 text-center">
+        <div class="spinner-border text-primary mb-4" style="width:3rem;height:3rem;" role="status"></div>
+        <h2 class="fw-bold mb-2">Scansione in corso</h2>
+        <p id="scan-message" class="text-muted mb-3">Avvio scansione...</p>
+        <div class="progress mb-3" style="height:10px">
+          <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated"
+               role="progressbar" style="width: 0%"></div>
+        </div>
+        <p id="scan-detail" class="text-muted small"></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const JOB_ID = "{{ job_id }}";
+
+    async function poll() {
+      try {
+        const r = await fetch('/api/scan-progress');
+        const data = await r.json();
+
+        document.getElementById('scan-message').textContent = data.message || '';
+        document.getElementById('progress-bar').style.width = (data.progress || 0) + '%';
+
+        if (data.total) {
+          document.getElementById('scan-detail').textContent =
+            `Totale foto trovate: ${data.total}`;
+        }
+
+        if (data.status === 'done') {
+          window.location.href = '/review';
+          return;
+        }
+        if (data.status === 'error') {
+          document.getElementById('scan-message').textContent = '❌ ' + data.message;
+          return;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      setTimeout(poll, 1500);
+    }
+
+    poll();
+  </script>
+</body>
+</html>
